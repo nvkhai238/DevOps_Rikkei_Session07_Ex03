@@ -36,17 +36,6 @@ jobs:
     runs-on: ubuntu-latest
     # Each job gets a fresh runner: checkout and JDK setup must be repeated here
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Java JDK 21
-        uses: actions/setup-java@v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          # Reuse ~/.gradle caches between runs, fewer downloads from Maven Central
-          cache: 'gradle'
-
       - name: Build Jar
         run: |
           chmod +x ./gradlew

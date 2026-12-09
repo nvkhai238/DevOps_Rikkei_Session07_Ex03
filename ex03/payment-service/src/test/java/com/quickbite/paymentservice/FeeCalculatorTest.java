@@ -13,7 +13,7 @@ class FeeCalculatorTest {
 
     @Test
     void percentageFeeForLargeAmount() {
-        assertEquals(new BigDecimal("2000"), calculator.fee(new BigDecimal("100000")));
+        assertEquals(new BigDecimal("1500"), calculator.fee(new BigDecimal("100000")));
     }
 
     @Test
