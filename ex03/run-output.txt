@@ -1,0 +1,64 @@
+== GitHub Actions runs
+completed	success	Restore checkout and JDK setup in build job	Payment Service CI	main	push	48428564066	56s	2026-12-09T23:14:50Z
+completed	failure	Experiment: restore test, drop checkout and JDK setup from build job	Payment Service CI	main	push	48428257651	39s	2026-12-09T23:13:03Z
+completed	failure	Experiment: break one unit test on purpose	Payment Service CI	main	push	48427976661	36s	2026-12-09T23:11:22Z
+completed	success	Cache Gradle dependencies in both jobs	Payment Service CI	main	push	48427659298	1m26s	2026-12-09T23:09:30Z
+completed	failure	DevOps_Rikkei_Session07_Ex03	Payment Service CI	main	push	48427359820	1m17s	2026-12-09T23:07:41Z
+
+== Run 48427359820: build job, Maven Central rate limit
+Build Jar	Build Jar	2026-12-09T23:08:55.7280844Z                > Received status code 429 from server: Too Many Requests
+Build Jar	Build Jar	2026-12-09T23:08:55.7287265Z                > Received status code 429 from server: Too Many Requests
+Build Jar	Build Jar	2026-12-09T23:08:55.7292998Z                > Received status code 429 from server: Too Many Requests
+
+== Run 48427976661: failing unit test, build job skipped
+JOBS
+X Unit Test in 31s (ID 148746626289)
+  ✓ Set up job
+  ✓ Checkout code
+  ✓ Setup Java JDK 21
+  X Run unit tests
+  ✓ Post Setup Java JDK 21
+  ✓ Post Checkout code
+  ✓ Complete job
+- Build Jar in 0s (ID 148746963419)
+
+ANNOTATIONS
+Unit Test	Run unit tests	2026-12-09T23:11:52.0791976Z FeeCalculatorTest > percentageFeeForLargeAmount() FAILED
+Unit Test	Run unit tests	2026-12-09T23:11:52.0792818Z     org.opentest4j.AssertionFailedError: expected: <2000> but was: <1500>
+Unit Test	Run unit tests	2026-12-09T23:11:54.2723915Z 4 tests completed, 1 failed
+Unit Test	Run unit tests	2026-12-09T23:11:54.3771743Z > Task :test FAILED
+Unit Test	Run unit tests	2026-12-09T23:11:54.3789548Z BUILD FAILED in 19s
+
+== Run 48428257651: build job without checkout
+Build Jar	Build Jar	2026-12-09T23:13:41.2527588Z ##[error]An error occurred trying to start process '/usr/bin/bash' with working directory '/home/runner/work/DevOps_Rikkei_Session07_Ex03/DevOps_Rikkei_Session07_Ex03/ex03/payment-service'. No such file or directory
+
+== Run 48428564066: final
+JOBS
+✓ Unit Test in 32s (ID 148748672946)
+✓ Build Jar in 17s (ID 148749035678)
+
+ARTIFACTS
+Unit Test	Run unit tests	2026-12-09T23:15:21.6008915Z FeeCalculatorTest > percentageFeeForLargeAmount() PASSED
+Unit Test	Run unit tests	2026-12-09T23:15:21.6009824Z FeeCalculatorTest > minimumFeeForSmallAmount() PASSED
+Unit Test	Run unit tests	2026-12-09T23:15:21.6010445Z FeeCalculatorTest > rejectsNonPositiveAmount() PASSED
+Unit Test	Run unit tests	2026-12-09T23:15:23.5915050Z PaymentServiceApplicationTests > contextLoads() PASSED
+Unit Test	Run unit tests	2026-12-09T23:15:23.5915396Z BUILD SUCCESSFUL in 19s
+Build Jar	Build Jar	2026-12-09T23:15:40.3635142Z BUILD SUCCESSFUL in 6s
+
+== Lab (Ubuntu 24.04, JDK 21 toolchain)
+root@rikkei-lab:/quickbite-project# chmod +x ./gradlew && ./gradlew test --console=plain | grep -vE "^> Task"
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-09T23:07:23.169Z  INFO 1259 --- [payment-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T23:07:23.170Z  INFO 1259 --- [payment-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-09T23:07:23.172Z  INFO 1259 --- [payment-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+BUILD SUCCESSFUL in 11s
+4 actionable tasks: 4 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+root@rikkei-lab:/quickbite-project# ls build/test-results/test/
+TEST-com.quickbite.paymentservice.FeeCalculatorTest.xml
+TEST-com.quickbite.paymentservice.PaymentServiceApplicationTests.xml
+binary
+root@rikkei-lab:/quickbite-project# grep -h -o "<testsuite [^>]*tests=\"[0-9]*\"[^>]*failures=\"[0-9]*\"" build/test-results/test/*.xml | grep -oE "name=\"[^\"]*\"|tests=\"[0-9]*\"|failures=\"[0-9]*\"" | paste - - -
+name="com.quickbite.paymentservice.FeeCalculatorTest"	tests="3"	failures="0"
+name="com.quickbite.paymentservice.PaymentServiceApplicationTests"	tests="1"	failures="0"
