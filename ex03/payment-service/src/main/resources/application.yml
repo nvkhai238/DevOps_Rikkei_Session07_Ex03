@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: payment-service
+  datasource:
+    # Real environments set DB_URL/DB_USER/DB_PASSWORD to PostgreSQL; without them the app falls back to in-memory H2
+    url: ${DB_URL:jdbc:h2:mem:payment;MODE=PostgreSQL}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
