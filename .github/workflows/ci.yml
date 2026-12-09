@@ -21,6 +21,8 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+          # Reuse ~/.gradle caches between runs, fewer downloads from Maven Central
+          cache: 'gradle'
 
       - name: Run unit tests
         run: |
@@ -42,6 +44,8 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+          # Reuse ~/.gradle caches between runs, fewer downloads from Maven Central
+          cache: 'gradle'
 
       - name: Build Jar
         run: |
